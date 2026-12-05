@@ -1,16 +1,12 @@
-<script setup>
-import { groupNumber } from '../.vitepress/theme/community'
-</script>
-
 # 快速开始
 
 MatMaster 是 Windows x64 上的节点式材质工作台。桌面界面和 MCP 客户端编辑同一份工程，材质图可用于实时预览与 DDS 烘焙。
 
 ## 获取工作台
 
-1. 打开 QQ，搜索群号 **{{ groupNumber }}** 并申请加入 MatMaster 交流群。最新版本仅在群内分享。
-2. 获取 Windows x64 ZIP，把整个压缩包解压到一个文件夹。
-3. 保留程序旁边的 `fonts/` 目录，双击 `MatMaster.exe`。需要用本地 AI 客户端连接工作台时，再使用同目录的 `MatMasterMcp.exe`。
+1. 从 [GitHub Releases](https://github.com/StarBobis/MatMaster-Release/releases/latest) 下载 Windows x64 ZIP。
+2. 将压缩包解压到当前 Windows 用户可写的文件夹，双击 `MatMaster.exe`。
+3. 标题栏出现「发现新版本」时，点击查看更新说明。确认后，程序会下载、安装并重新打开。也可以在「设置 → 软件更新」手动检查。
 
 ## 打开第一个工程
 

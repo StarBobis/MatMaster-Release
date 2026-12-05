@@ -1,6 +1,6 @@
 # MatMaster
 
-MatMaster 是 Windows 上的节点式材质工作台。本仓库维护产品展示页、中文使用文档和 Windows 分发包的本地打包脚本。**最新软件版本仅在 QQ 群 1128317078 分享。**
+MatMaster 是 Windows 上的节点式材质工作台。Windows x64 安装包和更新说明在 [GitHub Releases](https://github.com/StarBobis/MatMaster-Release/releases) 发布。QQ 群 1128317078 用于交流。
 
 ## 本地开发
 
@@ -28,7 +28,7 @@ bun run docs:preview
 
 工作流只有 `workflow_dispatch` 触发器。日常提交、推送和打标签均不会启动部署。Action 从 Pages 配置读取站点路径，只上传 `docs/.vitepress/dist/`。
 
-## 打包供 QQ 群分享的 Windows ZIP
+## 打包和发布 Windows ZIP
 
 完成 MatMaster 的 x64 Release 构建后，在本仓库用 PowerShell 运行：
 
@@ -36,6 +36,8 @@ bun run docs:preview
 .\scripts\Package-MatMaster.ps1 -SourceRoot 'D:\Dev\MatMaster'
 ```
 
-默认从同级 MatMaster 仓库的 `VERSION` 读取版本号，核对两个 EXE 的版本信息，并将 `release/` 中的 EXE 与 `build/Release/` 产物逐一比对 SHA-256。使用不同的构建目录时，传入 `-BuildOutput` 指定含两个 EXE 的 Release 输出目录。
+默认从同级 MatMaster 仓库的 `VERSION` 读取版本号，核对 `MatMaster.exe` 的版本、架构及 SHA-256。使用不同的构建目录时，传入 `-BuildOutput` 指定 Release 输出目录。
 
-压缩包位于 `artifacts/MatMaster-v<版本>-windows-x64.zip`，内含桌面程序、MCP 桥接程序、思源黑体及许可证。打包脚本只写本地文件。将 ZIP 手动分享至 QQ 群即可，版本号由软件源仓库管理。
+压缩包位于 `artifacts/MatMaster-v<版本>-windows-x64.zip`，内含同时提供桌面和 MCP 入口的 `MatMaster.exe` 及许可证。打包脚本生成本地文件。
+
+在本仓库创建 GitHub Release，使用与 `VERSION` 对应的 `v<版本>` 标签，把更新内容写入 Release 正文，上传原名 ZIP，并发布为最新正式版本。客户端从 Release 正文读取更新说明，使用 GitHub 返回的文件大小和 SHA-256 验证 ZIP。

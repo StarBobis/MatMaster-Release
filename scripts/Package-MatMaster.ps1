@@ -23,24 +23,32 @@ if ($version -notmatch '^\d+\.\d+\.\d+$') {
     throw "Invalid MatMaster VERSION: $version"
 }
 
-# Package only files intended for distribution. The release folder may also hold running or old builds.
-$entries = [ordered]@{}
-foreach ($name in 'MatMaster.exe', 'MatMasterMcp.exe') {
-    $file = Get-Item -LiteralPath (Join-Path $release $name)
-    if ($file.VersionInfo.ProductVersion -ne $version -or $file.VersionInfo.OriginalFilename -ne $name) {
-        throw "Unexpected executable or product version: $($file.FullName) (expected $name $version)."
-    }
-    $built = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $BuildOutput $name)
-    $copy = Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName
-    if ($built.Hash -ne $copy.Hash) {
-        throw "$name does not match the Release build in $BuildOutput."
-    }
-    $entries[$name] = $file.FullName
+$name = 'MatMaster.exe'
+$file = Get-Item -LiteralPath (Join-Path $release $name)
+if ($file.VersionInfo.ProductVersion -ne $version -or $file.VersionInfo.OriginalFilename -ne $name) {
+    throw "Unexpected executable or product version: $($file.FullName) (expected $name $version)."
 }
-foreach ($name in 'fonts/SourceHanSansSC-Regular.otf', 'fonts/SourceHanSansSC-Medium.otf', 'fonts/LICENSE.txt') {
-    $entries[$name] = (Get-Item -LiteralPath (Join-Path $release $name)).FullName
+$built = Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $BuildOutput $name)
+$copy = Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName
+if ($built.Hash -ne $copy.Hash) {
+    throw "$name does not match the Release build in $BuildOutput."
 }
-$entries['LICENSE.txt'] = (Get-Item -LiteralPath (Join-Path $source 'LICENSE')).FullName
+$image = [IO.BinaryReader]::new([IO.File]::OpenRead($file.FullName))
+try {
+    $image.BaseStream.Position = 0x3C
+    $image.BaseStream.Position = $image.ReadUInt32()
+    if ($image.ReadUInt32() -ne 0x4550 -or $image.ReadUInt16() -ne 0x8664) {
+        throw "$($file.FullName) is not a Windows x64 executable."
+    }
+} finally {
+    $image.Dispose()
+}
+
+$entries = [ordered]@{
+    'MatMaster.exe' = $file.FullName
+    'LICENSE.txt' = (Get-Item -LiteralPath (Join-Path $source 'LICENSE')).FullName
+    'licenses/miniz.txt' = (Get-Item -LiteralPath (Join-Path $source 'docs/third-party/miniz-LICENSE.txt')).FullName
+}
 
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem

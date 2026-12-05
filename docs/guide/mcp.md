@@ -8,19 +8,20 @@ MatMaster 的 MCP 接口让 AI 客户端操作已经打开的可见工作台。�
 
 ## 使用本地 stdio 桥接
 
-需要 stdio 连接时，在客户端的 MCP 配置中填写桥接程序的实际解压路径。例如程序解压在 `D:/Tools/MatMaster` 时可以使用以下配置。
+需要 stdio 连接时，在客户端的 MCP 配置中填写程序的实际解压路径，并传入 `--mcp`。例如程序解压在 `D:/Tools/MatMaster` 时可以使用以下配置。
 
 ```json
 {
   "mcpServers": {
     "matmaster": {
-      "command": "D:/Tools/MatMaster/MatMasterMcp.exe"
+      "command": "D:/Tools/MatMaster/MatMaster.exe",
+      "args": ["--mcp"]
     }
   }
 }
 ```
 
-只打开一个工作台窗口时，桥接程序会自动连接。多个窗口同时打开时，在该条目中添加 `"args": ["--pid", "1234"]`，将示例数字换成目标 MatMaster 的实际进程 ID。
+只打开一个工作台窗口时，桥接入口会自动连接。多个窗口同时打开时，使用 `"args": ["--mcp", "--pid", "1234"]`，将示例数字换成目标 MatMaster 的实际进程 ID。
 
 ## 试一次只读操作
 
