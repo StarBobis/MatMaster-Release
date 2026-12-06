@@ -48,6 +48,7 @@ $entries = [ordered]@{
     'MatMaster.exe' = $file.FullName
     'LICENSE.txt' = (Get-Item -LiteralPath (Join-Path $source 'LICENSE')).FullName
     'licenses/miniz.txt' = (Get-Item -LiteralPath (Join-Path $source 'docs/third-party/miniz-LICENSE.txt')).FullName
+    'licenses/zstd.txt' = (Get-Item -LiteralPath (Join-Path $source 'docs/third-party/zstd-LICENSE.txt')).FullName
 }
 
 Add-Type -AssemblyName System.IO.Compression
