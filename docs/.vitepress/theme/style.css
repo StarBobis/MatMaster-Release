@@ -129,7 +129,6 @@
 .group-card span { display: block; font-size: .82rem; color: #b0bfb4; }
 .group-card strong { display: block; font: 600 clamp(1.35rem,2.1vw,1.8rem)/1.5 var(--mono); letter-spacing: .035em; user-select: all; }
 .product .copy-btn { background: var(--mint); color: #142a1c; padding: 9px 13px; font-size: .88rem; }
-.copy-status { position: absolute; right: 0; top: 100%; color: var(--mint); }
 .foot { display: flex; align-items: center; justify-content: space-between; min-height: 86px; }
 .product .foot .brand { font-size: 1.1rem; }
 @media (max-width: 900px) {

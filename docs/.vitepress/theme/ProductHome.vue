@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { withBase } from 'vitepress'
-import { Aperture, BookOpen, Box, Cable, Check, Copy, Cpu, Crosshair, Download, GitFork, Layers3, Menu, MessageCircle, Monitor, X } from 'lucide-vue-next'
-import { groupNumber } from './community'
+import { Aperture, BookOpen, Box, Cable, Cpu, Crosshair, Download, ExternalLink, GitFork, Heart, Layers3, Menu, Monitor, X } from 'lucide-vue-next'
+import { sponsorName, sponsorUrl } from './community'
 
 const samples = [
   { id: 'copper', name: '缎面铜', english: 'Satin Copper' },
@@ -12,7 +12,6 @@ const samples = [
 const active = ref(0)
 const sample = computed(() => samples[active.value])
 const menuOpen = ref(false)
-const copyStatus = ref('')
 const guide = withBase('/guide/getting-started.html')
 const materialPath = (id: string) => withBase(`/materials/${id}.webp`)
 const specs = [
@@ -21,14 +20,6 @@ const specs = [
   { icon: Layers3, value: 'DDS', name: '贴图烘焙' },
   { icon: Cable, value: 'MCP', name: '工作台接口' }
 ]
-async function copyGroup() {
-  try {
-    await navigator.clipboard.writeText(groupNumber)
-    copyStatus.value = '群号已复制'
-  } catch {
-    copyStatus.value = '请长按或选中群号复制'
-  }
-}
 </script>
 
 <template>
@@ -41,7 +32,7 @@ async function copyGroup() {
           <a class="current" href="#main">产品概览</a><a href="#workflow">工作流</a><a :href="guide">使用文档</a>
         </nav>
         <div class="mast-actions">
-          <a class="quiet-btn" href="#community"><MessageCircle :size="16" />加入 QQ 群</a>
+          <a class="quiet-btn" href="#community"><Heart :size="16" />赞助获取</a>
           <button class="menu-toggle" aria-label="导航菜单" :aria-expanded="menuOpen" aria-controls="phone-nav" @click="menuOpen = !menuOpen"><component :is="menuOpen ? X : Menu" :size="21" /></button>
         </div>
       </div>
@@ -112,11 +103,10 @@ async function copyGroup() {
 
       <section id="community" class="community">
         <div class="wrap community-inner">
-          <div><div class="eyebrow"><i></i>COMMUNITY</div><h2>获取 MatMaster</h2><p>最新 Windows 版本仅在 QQ 群分享。打开 QQ，搜索群号即可申请加入。</p></div>
+          <div><div class="eyebrow"><i></i>SPONSOR</div><h2>获取 MatMaster</h2><p>MatMaster 不再公开发布下载。在爱发电赞助作者后，即可获取最新 Windows 版本。</p></div>
           <div class="group-card">
-            <div><span>MatMaster 交流 QQ 群</span><strong>{{ groupNumber }}</strong></div>
-            <button class="copy-btn" :aria-label="'复制 QQ 群号 ' + groupNumber" @click="copyGroup"><component :is="copyStatus === '群号已复制' ? Check : Copy" :size="17" />复制群号</button>
-            <small class="copy-status" role="status">{{ copyStatus }}</small>
+            <div><span>赞助后获取此工具</span><strong>{{ sponsorName }}</strong></div>
+            <a class="copy-btn" :href="sponsorUrl" target="_blank" rel="noopener"><ExternalLink :size="17" />前往爱发电赞助</a>
           </div>
         </div>
       </section>

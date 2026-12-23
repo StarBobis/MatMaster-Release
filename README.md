@@ -1,6 +1,12 @@
 # MatMaster
 
-MatMaster 是 Windows 上的节点式材质工作台。Windows x64 安装包和更新说明在 [GitHub Releases](https://github.com/StarBobis/MatMaster-Release/releases) 发布。QQ 群 1128317078 用于交流。
+MatMaster 是 Windows 上的节点式材质工作台。
+
+## 获取方式
+
+本工具不再公开发布下载。请在爱发电赞助作者 **NicoMico**，赞助后即可获取此工具：
+
+👉 [https://afdian.com/a/NicoMico666](https://afdian.com/a/NicoMico666)
 
 # 使用教程
 

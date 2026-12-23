@@ -4,7 +4,7 @@ MatMaster 是 Windows x64 上的节点式材质工作台。桌面界面和 MCP �
 
 ## 获取工作台
 
-1. 从 [GitHub Releases](https://github.com/StarBobis/MatMaster-Release/releases/latest) 下载 Windows x64 ZIP。
+1. 在 [爱发电 NicoMico](https://afdian.com/a/NicoMico666) 赞助作者，赞助后即可获取 Windows x64 ZIP。
 2. 将压缩包解压到当前 Windows 用户可写的文件夹，双击 `MatMaster.exe`。
 3. 标题栏出现「发现新版本」时，点击查看更新说明。确认后，程序会下载、安装并重新打开。也可以在「设置 → 软件更新」手动检查。
 

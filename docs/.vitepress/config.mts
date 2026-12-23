@@ -19,7 +19,7 @@ export default defineConfig({
     nav: [
       { text: '产品概览', link: '/' },
       { text: '使用文档', link: '/guide/getting-started' },
-      { text: '获取软件 · QQ 群', link: '/#community' }
+      { text: '赞助获取', link: 'https://afdian.com/a/NicoMico666' }
     ],
     sidebar: {
       '/guide/': [{
